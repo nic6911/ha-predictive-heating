@@ -57,12 +57,27 @@ bound to your location). No cloud, no API keys.
 
 Per zone: `sensor.*_recommended_setpoint` (with `applied_setpoint`,
 `setpoint_in_sync` and `override_remaining_min` attributes),
-`sensor.*_predicted_temperature`, `sensor.*_estimated_setpoint_reduction`,
+`sensor.*_predicted_temperature`, `sensor.*_estimated_heat_demand_reduction`,
 diagnostic `sensor.*_model_fit_rmse` (with the learned `k_vent` attribute),
 diagnostic `sensor.*_prediction_error` (actual minus predicted),
 `binary_sensor.*_manual_override`, `binary_sensor.*_coasting_on_free_heat`,
 `binary_sensor.*_disturbance_detected`, `binary_sensor.*_setpoint_in_sync`,
 `switch.*_predictive_control`, `number.*_comfort_minimum/target/maximum`.
+
+`estimated_heat_demand_reduction` is not the difference between the recommended
+setpoint and your thermostat's setpoint. It estimates the reduction in **heat
+demand** relative to a simple "hold the comfort target" baseline:
+
+```
+baseline = max(0, comfort_target - indoor)
+saving   = max(0, baseline - planned_heat_demand)
+```
+
+It is therefore 0 whenever the room is at or above the target (the normal case in
+a well-insulated house), even while the recommendation still moves. The
+`baseline_heat_demand` and `planned_heat_demand` attributes show the calculation.
+Existing installs keep the older `_estimated_setpoint_reduction` entity id; new
+installs use `_estimated_heat_demand_reduction`.
 
 The `predicted_temperature` sensor also exposes a `forecast` attribute with the full
 predicted indoor-temperature trajectory over the horizon (for graphing with ApexCharts).

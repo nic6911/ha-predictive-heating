@@ -62,6 +62,14 @@ SENSORS: tuple[ZoneSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda z: z.estimated_savings,
+        attr_fn=lambda z: {
+            "baseline_heat_demand": z.baseline_heat_demand,
+            "planned_heat_demand": z.planned_heat_demand,
+            "note": (
+                "max(0, baseline - planned); 0 when the room is at or above "
+                "the comfort target"
+            ),
+        },
     ),
     ZoneSensorDescription(
         key="fit_rmse",

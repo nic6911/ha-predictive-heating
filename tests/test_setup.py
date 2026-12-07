@@ -79,6 +79,15 @@ async def test_setup_entry_runs_cycle(
     ]
     assert states, "recommended setpoint sensor not created"
 
+    # The savings sensor explains its value with its component parts.
+    assert result.baseline_heat_demand is not None
+    assert result.planned_heat_demand is not None
+    savings = next(
+        s for s in hass.states.async_all("sensor") if "estimated" in s.entity_id
+    )
+    assert "baseline_heat_demand" in savings.attributes
+    assert "planned_heat_demand" in savings.attributes
+
     # Train/reset buttons should be available so users don't need Dev Tools.
     buttons = hass.states.async_all("button")
     assert any("train" in s.entity_id for s in buttons), "train button not created"

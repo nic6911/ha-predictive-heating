@@ -131,6 +131,8 @@ class ZoneResult:
     advisory: bool = False
     fit_rmse: float | None = None
     estimated_savings: float | None = None
+    baseline_heat_demand: float | None = None
+    planned_heat_demand: float | None = None
     disturbance: bool = False
     prediction_error: float | None = None
     applied_setpoint: float | None = None
@@ -623,6 +625,8 @@ class PredictiveHeatingCoordinator(DataUpdateCoordinator):
         result.step_minutes = step_min
 
         baseline_u = max(0.0, comfort_target - indoor)
+        result.baseline_heat_demand = round(baseline_u, 2)
+        result.planned_heat_demand = round(float(plan.u0), 2)
         result.estimated_savings = round(max(0.0, baseline_u - plan.u0), 2)
 
         # 2) Guardrails.

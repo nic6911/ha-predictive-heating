@@ -101,7 +101,7 @@
     "sensor": {
       "recommended_setpoint": { "name": "Recommended setpoint" },
       "predicted_temperature": { "name": "Predicted temperature" },
-      "estimated_savings": { "name": "Estimated setpoint reduction" },
+      "estimated_savings": { "name": "Estimated heat-demand reduction" },
       "fit_rmse": { "name": "Model fit RMSE" },
       "prediction_error": { "name": "Prediction error (actual minus predicted)" }
     },
